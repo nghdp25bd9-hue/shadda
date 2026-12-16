@@ -828,6 +828,52 @@
     function formatPrice(amount) {
       return `${STORE_CONFIG.currency} ${Number(amount).toFixed(2)}`;
     }
+const cardImageIndex = {};
+
+function getProductImages(product) {
+  if (Array.isArray(product.images) && product.images.length) {
+    return product.images.filter(Boolean);
+  }
+  return [product.primaryImage, product.hoverImage].filter(Boolean);
+}
+
+function cycleProductCardImage(event, productId, directionOrIndex) {
+  if (event) event.stopPropagation();
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+
+  const imgs = getProductImages(product);
+  if (!imgs.length) return;
+
+  const current = cardImageIndex[productId] || 0;
+  let nextIndex = 0;
+
+  if (typeof directionOrIndex === 'number' && directionOrIndex < 0) {
+    nextIndex = (current - 1 + imgs.length) % imgs.length;
+  } else if (typeof directionOrIndex === 'number' && directionOrIndex > 0) {
+    nextIndex = (current + 1) % imgs.length;
+  } else if (typeof directionOrIndex === 'string' && directionOrIndex.startsWith('idx:')) {
+    nextIndex = Number(directionOrIndex.split(':')[1]) || 0;
+  }
+
+  cardImageIndex[productId] = nextIndex;
+
+  const imgEl = document.getElementById(`card-img-${productId}`);
+  if (imgEl) {
+    imgEl.src = imgs[nextIndex];
+    imgEl.onerror = function () {
+      this.src = nextIndex === 0 ? product.fallbackPrimary : product.fallbackHover;
+    };
+  } 
+  const dotsWrap = document.getElementById(`card-dots-${productId}`);
+  if (dotsWrap) {
+    [...dotsWrap.children].forEach((dot, idx) => {
+      dot.className = idx === nextIndex
+        ? 'w-2.5 h-2.5 rounded-full bg-white shadow transition-all'
+        : 'w-2 h-2 rounded-full bg-white/60 shadow transition-all';
+    });
+  }
+}
 
     function renderProducts() {
       const grid = document.getElementById('product-grid');
