@@ -711,7 +711,7 @@
         instagram: 'https://www.instagram.com/shaddaa.eg',
         facebook: 'https://www.facebook.com/share/1K2Pmnz59P/?mibextid=wwXIfr'
       },
-      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+     sizes: ['S', 'M', 'L'],
       imageSlots: {
         charcoalFlatlayUrl: 'https://i.ibb.co/SXkWyyQg/Whats-App-Image-2026-12-16-at-8-37-02-PM-2.jpg',
         charcoalModelUrl: 'https://i.ibb.co/SXkWyyQg/Whats-App-Image-2026-12-16-at-8-37-02-PM-2.jpg',
@@ -746,7 +746,8 @@
         
         description: 'Deep jet black heavyweight cotton fleece engineered for everyday structure and warmth. Tailored in a clean oversized fit with contrast SHADDA ّ chest detailing.'
       },
-  {
+  
+     {
     id: 'black-hoodie',
     name: 'SHADDA Oversized Hoodie',
     color: 'Black',
@@ -754,8 +755,8 @@
     price: 650,
     fit: 'Oversized Fit',
     badge: 'NEW DROP',
-    primaryImage: STORE_CONFIG?.imageSlots?.blackHoodieFlatlayUrl || '',
-    hoverImage: STORE_CONFIG?.imageSlots?.blackHoodieModelUrl || '',
+    primaryImage: STORE_CONFIG.imageSlots.blackHoodieUrl,
+    hoverImage: STORE_CONFIG.imageSlots.blackHoodieUrl,
     description: 'Heavyweight oversized hoodie in deep black with an oversized drop-shoulder cut and signature SHADDA detailing.'
   },
   {
@@ -766,8 +767,8 @@
     price: 650,
     fit: 'Oversized Fit',
     badge: 'NEW DROP',
-    primaryImage: STORE_CONFIG?.imageSlots?.whiteHoodieFlatlayUrl || '',
-    hoverImage: STORE_CONFIG?.imageSlots?.whiteHoodieModelUrl || '',
+    primaryImage: STORE_CONFIG.imageSlots.whiteHoodieUrl,
+    hoverImage: STORE_CONFIG.imageSlots.whiteHoodieUrl,
     description: 'Heavyweight oversized hoodie in clean white with an oversized drop-shoulder fit and signature SHADDA detailing.'
   },
   {
@@ -778,13 +779,11 @@
     price: 650,
     fit: 'Oversized Fit',
     badge: 'NEW DROP',
-    primaryImage: STORE_CONFIG?.imageSlots?.burgundyHoodieFlatlayUrl || '',
-    hoverImage: STORE_CONFIG?.imageSlots?.burgundyHoodieModelUrl || '',
+    primaryImage: STORE_CONFIG.imageSlots.burgundyHoodieUrl,
+    hoverImage: STORE_CONFIG.imageSlots.burgundyHoodieUrl,
     description: 'Heavyweight oversized hoodie in rich burgundy with an oversized drop-shoulder silhouette and signature SHADDA detailing.'
   }
 
-      
-    ];
 
     function hydrateStaticImages() {
       const bindings = [
