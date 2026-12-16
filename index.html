@@ -731,8 +731,7 @@
         badge: 'WINTER \'26',
         primaryImage: STORE_CONFIG.imageSlots.charcoalFlatlayUrl,
         hoverImage: STORE_CONFIG.imageSlots.charcoalModelUrl,
-        fallbackPrimary: ARTWORK_FALLBACKS.charcoalFlat,
-        fallbackHover: ARTWORK_FALLBACKS.charcoalModel,
+       
         description: 'Heavyweight brushed cotton fleece in washed charcoal gray. Cut with a relaxed oversized drop-shoulder silhouette and signature SHADDA ّ chest emblem.'
       },
       {
@@ -744,27 +743,23 @@
         badge: 'BEST SELLER',
         primaryImage: STORE_CONFIG.imageSlots.noirFlatlayUrl,
         hoverImage: STORE_CONFIG.imageSlots.noirModelUrl,
-        fallbackPrimary: ARTWORK_FALLBACKS.noirFlat,
-        fallbackHover: ARTWORK_FALLBACKS.noirModel,
+        
         description: 'Deep jet black heavyweight cotton fleece engineered for everyday structure and warmth. Tailored in a clean oversized fit with contrast SHADDA ّ chest detailing.'
       }
     ];
 
     function hydrateStaticImages() {
       const bindings = [
-        { elId: 'hero-img-charcoal', src: PRODUCTS[0].hoverImage, fallback: PRODUCTS[0].fallbackHover },
-        { elId: 'hero-img-black', src: PRODUCTS[1].hoverImage, fallback: PRODUCTS[1].fallbackHover },
-        { elId: 'lookbook-img-charcoal', src: PRODUCTS[0].primaryImage, fallback: PRODUCTS[0].fallbackPrimary },
-        { elId: 'lookbook-img-black', src: PRODUCTS[1].primaryImage, fallback: PRODUCTS[1].fallbackPrimary }
+        { elId: 'hero-img-charcoal', src: PRODUCTS[0].hoverImage},
+        { elId: 'hero-img-black', src: PRODUCTS[1].hoverImage},
+        { elId: 'lookbook-img-charcoal', src: PRODUCTS[0].primaryImage },
+        { elId: 'lookbook-img-black', src: PRODUCTS[1].primaryImage}
       ];
 
-      bindings.forEach(({ elId, src, fallback }) => {
+      bindings.forEach(({ elId, src}) => {
         const img = document.getElementById(elId);
         if (!img) return;
-        img.onerror = function () {
-          this.onerror = null;
-          this.src = fallback;
-        };
+      
         img.src = src;
       });
     }
