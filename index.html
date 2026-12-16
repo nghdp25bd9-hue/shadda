@@ -1035,7 +1035,20 @@
         `- ${item.name} (${item.color}) | Size: ${item.size} | Qty: ${item.qty} | LE ${item.price * item.qty}`
       ).join('\n');
 
-      const totalAmount = getCartSubtotal();
+      const subtotalAmount = getCartSubtotal();
+
+let shippingFee = 120;
+const govNormalized = String(governorate || '').trim().toLowerCase();
+
+if (govNormalized === 'البحيرة' || govNormalized === 'beheira' || govNormalized === 'el beheira') {
+  shippingFee = 50;
+} else if (govNormalized === 'القاهرة' || govNormalized === 'cairo') {
+  shippingFee = 100;
+} else if (govNormalized === 'الإسكندرية' || govNormalized === 'الاسكندرية' || govNormalized === 'alexandria') {
+  shippingFee = 80;
+}
+
+const totalAmount = subtotalAmount + shippingFee;
 
       const cleanMessage = [
         'New Order - SHADDA',
