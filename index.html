@@ -1311,9 +1311,27 @@ const totalAmount = subtotalAmount + shippingFee;
     window.addEventListener('DOMContentLoaded', () => {
       hydrateStaticImages();
       loadCart();
-      renderProducts();
+      renderCollectionGridOnce();
       updateCartUI();
     });
+    document.addEventListener('click', function (e) {
+  const trigger = e.target.closest('[data-action="toggle-second-img"]');
+  if (!trigger) return;
+
+  const card = trigger.closest('[data-product-id]');
+  if (!card) return;
+
+  const img = card.querySelector('img[data-first-src]');
+  if (!img) return;
+
+  const firstSrc = img.dataset.firstSrc || '';
+  const secondSrc = img.dataset.secondSrc || '';
+  if (!firstSrc || !secondSrc || firstSrc === secondSrc) return;
+
+  const currentSrc = img.getAttribute('src');
+  img.setAttribute('src', currentSrc === secondSrc ? firstSrc : secondSrc);
+});
+
   </script>
 </body>
 </html>
