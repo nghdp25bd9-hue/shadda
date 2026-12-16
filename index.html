@@ -1062,7 +1062,10 @@ const totalAmount = subtotalAmount + shippingFee;
         'Order Summary:',
         itemLines,
         '',
-        `Total Amount: LE ${totalAmount}`
+            `Subtotal: LE ${subtotalAmount}`,
+    `Shipping (${governorate}): LE ${shippingFee}`,
+    `Total Amount: LE ${totalAmount}`
+
       ].join('\n');
 
       lastGeneratedWhatsAppText = cleanMessage;
