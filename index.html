@@ -810,13 +810,55 @@
     let lastGeneratedWhatsAppText = '';
 
     function loadCart() {
-      try {
-        const saved = localStorage.getItem('shadda_cart_v1');
-        if (saved) cart = JSON.parse(saved);
-      } catch (e) {
-        cart = [];
-      }
-    }
+  try {
+    const saved = localStorage.getItem('shadda_cart_v1');
+    if (saved) cart = JSON.parse(saved);
+  } catch (e) {
+    cart = [];
+  }
+}
+
+    
+    function renderCollectionGridOnce() {
+  const grid = document.getElementById('product-grid');
+  if (!grid || !Array.isArray(PRODUCTS) || grid.dataset.rendered === 'true') return;
+
+  const currency = (typeof STORE_CONFIG !== 'undefined' && STORE_CONFIG.currency) ? STORE_CONFIG.currency : 'LE';
+  const items = PRODUCTS.filter(p => p.section === 'hoodies-drop' || !p.section);
+
+  grid.className = 'mt-10 grid grid-cols-2 md:grid-cols-3 gap-6 lg:gap-8';
+  grid.innerHTML = items.map((item) => {
+    const firstImg = item.primaryImage || item.hoverImage || '';
+    const secondImg = item.hoverImage || item.primaryImage || '';
+    const hasSecondImg = Boolean(firstImg && secondImg && firstImg !== secondImg);
+
+    return `
+      <article class="group border border-neutral-200 bg-white flex flex-col justify-between" data-product-id="${item.id}">
+        <div>
+          <div class="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100 cursor-pointer" data-action="toggle-second-img">
+            ${firstImg
+              ? `<img src="${firstImg}" data-first-src="${firstImg}" data-second-src="${secondImg}" alt="${item.name} - ${item.color}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" />`
+              : `<div class="w-full h-full flex items-center justify-center text-xs uppercase tracking-widest text-neutral-400 px-3 text-center">${item.color || item.name}</div>`
+            }
+            ${item.badge ? `<span class="absolute top-3 left-3 bg-black text-white text-[10px] font-semibold uppercase tracking-[0.15em] px-2.5 py-1">${item.badge}</span>` : ''}
+          </div>
+          <div class="p-4">
+            <p class="text-[11px] uppercase tracking-[0.15em] text-neutral-400">${item.color || ''}</p>
+            <h3 class="font-display text-sm sm:text-base font-bold uppercase text-black mt-1">${item.name}</h3>
+            <p class="text-xs sm:text-sm font-semibold text-black mt-2">${item.price} ${currency}</p>
+          </div>
+        </div>
+        <div class="px-4 pb-4 flex items-center gap-2">
+          ${hasSecondImg ? `<button type="button" data-action="toggle-second-img" class="flex-1 border border-black py-2 text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-black hover:text-white transition">Second View</button>` : ''}
+          ${typeof openProductModal === 'function' ? `<button type="button" onclick="openProductModal('${item.id}')" class="flex-1 bg-black text-white py-2 text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-neutral-800 transition">Select Size</button>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  grid.dataset.rendered = 'true';
+}
+
 
     function saveCart() {
       try {
@@ -829,8 +871,7 @@
     }
 
     function renderProducts() {
-      const grid = document.getElementById('product-grid');
-      if (!grid) return;
+     ْ return;
 
       grid.innerHTML = PRODUCTS.map(product => `
         <article class="product-card group flex flex-col">
