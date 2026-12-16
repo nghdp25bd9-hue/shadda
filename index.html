@@ -720,43 +720,7 @@
       }
     };
 
-    function createHoodieArtworkDataUri(viewMode, variantLabel, subLabel, bgHex, accentHex, textHex) {
-      const hoodieGraphic = viewMode === 'model'
-        ? `
-          <circle cx="400" cy="215" r="56" fill="${accentHex}" fill-opacity="0.22" stroke="${textHex}" stroke-opacity="0.55" stroke-width="3" />
-          <path d="M320 295 C320 258, 480 258, 480 295 L535 335 L655 520 L575 565 L515 445 L515 775 L285 775 L285 445 L225 565 L145 520 L265 335 Z"
-                fill="${accentHex}" fill-opacity="0.18" stroke="${textHex}" stroke-opacity="0.5" stroke-width="3" stroke-linejoin="round" />
-          <path d="M350 285 Q400 325 450 285" fill="none" stroke="${textHex}" stroke-opacity="0.6" stroke-width="3" />
-          <rect x="335" y="485" width="130" height="105" rx="12" fill="none" stroke="${textHex}" stroke-opacity="0.32" stroke-width="2.5" />
-          <text x="400" y="405" text-anchor="middle" fill="${textHex}" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="7">SHADDA</text>
-        `
-        : `
-          <path d="M325 230 C325 185, 475 185, 475 230 L515 270 L645 340 L605 445 L530 405 L530 760 L270 760 L270 405 L195 445 L155 340 L285 270 Z"
-                fill="${accentHex}" fill-opacity="0.14" stroke="${textHex}" stroke-opacity="0.45" stroke-width="3" stroke-linejoin="round" />
-          <path d="M340 245 Q400 295 460 245" fill="none" stroke="${textHex}" stroke-opacity="0.55" stroke-width="3" />
-          <rect x="330" y="450" width="140" height="115" rx="14" fill="none" stroke="${textHex}" stroke-opacity="0.3" stroke-width="2.5" />
-          <text x="400" y="370" text-anchor="middle" fill="${textHex}" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="8">SHADDA</text>
-        `;
-
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
-          <rect width="800" height="1000" fill="${bgHex}" />
-          <rect x="36" y="36" width="728" height="928" fill="none" stroke="${accentHex}" stroke-opacity="0.25" stroke-width="2" />
-          ${hoodieGraphic}
-          <text x="400" y="835" text-anchor="middle" fill="${textHex}" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="6">${variantLabel}</text>
-          <text x="400" y="870" text-anchor="middle" fill="${textHex}" fill-opacity="0.65" font-family="Arial, sans-serif" font-size="14" font-weight="500" letter-spacing="4">${subLabel}</text>
-        </svg>
-      `.trim();
-      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-    }
-
-    const ARTWORK_FALLBACKS = {
-      charcoalFlat: createHoodieArtworkDataUri('flatlay', 'CHARCOAL HOODIE', 'FLATLAY STUDIO VIEW', '#F3F2EF', '#4B5563', '#111827'),
-      charcoalModel: createHoodieArtworkDataUri('model', 'CHARCOAL HOODIE', 'ON-MODEL FIT VIEW', '#27272A', '#A1A1AA', '#FAFAFA'),
-      noirFlat: createHoodieArtworkDataUri('flatlay', 'NOIR HOODIE', 'FLATLAY STUDIO VIEW', '#F3F2EF', '#18181B', '#09090B'),
-      noirModel: createHoodieArtworkDataUri('model', 'NOIR HOODIE', 'ON-MODEL FIT VIEW', '#09090B', '#52525B', '#FFFFFF')
-    };
-
+   
     const PRODUCTS = [
       {
         id: 'charcoal',
