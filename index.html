@@ -828,109 +828,32 @@
     function formatPrice(amount) {
       return `${STORE_CONFIG.currency} ${Number(amount).toFixed(2)}`;
     }
-const cardImageIndex = {};
-
-function getProductImages(product) {
-  if (Array.isArray(product.images) && product.images.length) {
-    return product.images.filter(Boolean);
-  }
-  return [product.primaryImage, product.hoverImage].filter(Boolean);
-}
-
-function cycleProductCardImage(event, productId, directionOrIndex) {
-  if (event) event.stopPropagation();
-  const product = PRODUCTS.find(p => p.id === productId);
-  if (!product) return;
-
-  const imgs = getProductImages(product);
-  if (!imgs.length) return;
-
-  const current = cardImageIndex[productId] || 0;
-  let nextIndex = 0;
-
-  if (typeof directionOrIndex === 'number' && directionOrIndex < 0) {
-    nextIndex = (current - 1 + imgs.length) % imgs.length;
-  } else if (typeof directionOrIndex === 'number' && directionOrIndex > 0) {
-    nextIndex = (current + 1) % imgs.length;
-  } else if (typeof directionOrIndex === 'string' && directionOrIndex.startsWith('idx:')) {
-    nextIndex = Number(directionOrIndex.split(':')[1]) || 0;
-  }
-
-  cardImageIndex[productId] = nextIndex;
-
-  const imgEl = document.getElementById(`card-img-${productId}`);
-  if (imgEl) {
-    imgEl.src = imgs[nextIndex];
-    imgEl.onerror = function () {
-      this.src = nextIndex === 0 ? product.fallbackPrimary : product.fallbackHover;
-    };
-  } 
-  const dotsWrap = document.getElementById(`card-dots-${productId}`);
-  if (dotsWrap) {
-    [...dotsWrap.children].forEach((dot, idx) => {
-      dot.className = idx === nextIndex
-        ? 'w-2.5 h-2.5 rounded-full bg-white shadow transition-all'
-        : 'w-2 h-2 rounded-full bg-white/60 shadow transition-all';
-    });
-  }
-}
 
     function renderProducts() {
       const grid = document.getElementById('product-grid');
       if (!grid) return;
 
-       grid.innerHTML = PRODUCTS.map(product => {
-    const imgs = getProductImages(product);
-    const activeIdx = cardImageIndex[product.id] || 0;
-    const currentSrc = imgs[activeIdx] || product.primaryImage;
-    const currentFallback = activeIdx === 0 ? product.fallbackPrimary : product.fallbackHover;
+      grid.innerHTML = PRODUCTS.map(product => `
+        <article class="product-card group flex flex-col">
+          <div class="product-card-media relative aspect-[3/4] w-full bg-shadda-stone overflow-hidden cursor-pointer"
+               onclick="openProductModal('${product.id}')">
+            <span class="absolute top-3.5 left-3.5 z-10 bg-white/95 text-shadda-black text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1">
+              ${product.badge}
+            </span>
 
-    return `
-    <article class="product-card group flex flex-col">
-      <div class="product-card-media relative aspect-[3/4] w-full bg-shadda-stone overflow-hidden cursor-pointer"
-           onclick="openProductModal('${product.id}')">
-        <span class="absolute top-3.5 left-3.5 z-10 bg-white/95 text-shadda-black text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1">
-          ${product.badge}
-        </span>
+            <img
+              src="${product.primaryImage}"
+              onerror="this.src='${product.fallbackPrimary}'"
+              alt="${product.name} - ${product.color}"
+              class="img-primary w-full h-full object-cover object-center"
+            />
 
-        <img
-          id="card-img-${product.id}"
-          src="${currentSrc}"
-          onerror="this.src='${currentFallback}'"
-          alt="${product.name} - ${product.color}"
-          class="img-primary w-full h-full object-cover object-center transition-all duration-300"
-        />
-
-        ${imgs.length > 1 ? `
-          <button
-            type="button"
-            aria-label="Previous image"
-            onclick="cycleProductCardImage(event, '${product.id}', -1)"
-            class="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/65 text-white flex items-center justify-center hover:bg-black/85 transition"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            aria-label="Next image"
-            onclick="cycleProductCardImage(event, '${product.id}', 1)"
-            class="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/65 text-white flex items-center justify-center hover:bg-black/85 transition"
-          >
-            ›
-          </button>
-
-          <div id="card-dots-${product.id}" class="absolute bottom-24 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5">
-            ${imgs.map((_, idx) => `
-              <button
-                type="button"
-                aria-label="Image ${idx + 1}"
-                onclick="cycleProductCardImage(event, '${product.id}', 'idx:${idx}')"
-                class="${idx === activeIdx ? 'w-2.5 h-2.5 rounded-full bg-white shadow transition-all' : 'w-2 h-2 rounded-full bg-white/60 shadow transition-all'}"
-              ></button>
-            `).join('')}
-          </div>
-        ` : ''}
-
+            <img
+              src="${product.hoverImage}"
+              onerror="this.src='${product.fallbackHover}'"
+              alt="${product.name} - ${product.color} On Model"
+              class="img-secondary absolute inset-0 w-full h-full object-cover object-center"
+            />
 
             <div onclick="event.stopPropagation()"
                  class="quick-size-overlay absolute bottom-3 inset-x-3 z-20 bg-white/95 backdrop-blur-md p-2.5 border border-neutral-200 shadow-lg">
@@ -962,8 +885,8 @@ function cycleProductCardImage(event, productId, directionOrIndex) {
             </div>
           </div>
         </article>
-       }).join('');
-  }
+      `).join('');
+    }
 
     function addToCart(productId, size) {
       const product = PRODUCTS.find(p => p.id === productId);
