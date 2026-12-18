@@ -711,15 +711,12 @@
         instagram: 'https://www.instagram.com/shaddaa.eg',
         facebook: 'https://www.facebook.com/share/1K2Pmnz59P/?mibextid=wwXIfr'
       },
-     sizes: ['S', 'M', 'L'],
+      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
       imageSlots: {
-        charcoalFlatlayUrl: 'https://i.ibb.co/SXkWyyQg/Whats-App-Image-2026-12-16-at-8-37-02-PM-2.jpg',
-        charcoalModelUrl: 'https://i.ibb.co/SXkWyyQg/Whats-App-Image-2026-12-16-at-8-37-02-PM-2.jpg',
-        noirFlatlayUrl: 'https://i.ibb.co/zhkz6V8C/Whats-App-Image-2026-12-16-at-8-37-02-PM.jpg',
-        noirModelUrl: 'https://i.ibb.co/zhkz6V8C/Whats-App-Image-2026-12-16-at-8-37-02-PM.jpg'
-
-
-        
+        charcoalFlatlayUrl: 'https://i.ibb.co/Zz4PPKM8/shadda-flatlay-grey-4x5.png',
+        charcoalModelUrl: 'https://i.ibb.co/Jw2wnQdm/tryon-grey.png',
+        noirFlatlayUrl: 'https://i.ibb.co/VpmDMWyH/shadda-flatlay-black-4x5.png',
+        noirModelUrl: 'https://i.ibb.co/k6qwyDRF/tryon-black.png'
       }
     };
 
@@ -727,14 +724,15 @@
     const PRODUCTS = [
       {
         id: 'charcoal',
-        name: 'SHADDA Crewneck Sweatshirt',
+        name: 'SHADDA Charcoal Hoodie',
         color: 'Charcoal Gray',
         price: 600,
         fit: 'Oversized Fit',
         badge: 'WINTER \'26',
         primaryImage: STORE_CONFIG.imageSlots.charcoalFlatlayUrl,
         hoverImage: STORE_CONFIG.imageSlots.charcoalModelUrl,
-       
+        fallbackPrimary: ARTWORK_FALLBACKS.charcoalFlat,
+        fallbackHover: ARTWORK_FALLBACKS.charcoalModel,
         description: 'Heavyweight brushed cotton fleece in washed charcoal gray. Cut with a relaxed oversized drop-shoulder silhouette and signature SHADDA ّ chest emblem.'
       },
       {
@@ -746,60 +744,27 @@
         badge: 'BEST SELLER',
         primaryImage: STORE_CONFIG.imageSlots.noirFlatlayUrl,
         hoverImage: STORE_CONFIG.imageSlots.noirModelUrl,
-        
+        fallbackPrimary: ARTWORK_FALLBACKS.noirFlat,
+        fallbackHover: ARTWORK_FALLBACKS.noirModel,
         description: 'Deep jet black heavyweight cotton fleece engineered for everyday structure and warmth. Tailored in a clean oversized fit with contrast SHADDA ّ chest detailing.'
-      },
-  
-     {
-    id: 'black-hoodie',
-    name: 'SHADDA Oversized Hoodie',
-    color: 'Black',
-    section: 'hoodies-drop',
-    price: 650,
-    fit: 'Oversized Fit',
-    badge: 'NEW DROP',
-    primaryImage: STORE_CONFIG.imageSlots.blackHoodieUrl,
-    hoverImage: STORE_CONFIG.imageSlots.blackHoodieUrl,
-    description: 'Heavyweight oversized hoodie in deep black with an oversized drop-shoulder cut and signature SHADDA detailing.'
-  },
-  {
-    id: 'white-hoodie',
-    name: 'SHADDA Oversized Hoodie',
-    color: 'White',
-    section: 'hoodies-drop',
-    price: 650,
-    fit: 'Oversized Fit',
-    badge: 'NEW DROP',
-    primaryImage: STORE_CONFIG.imageSlots.whiteHoodieUrl,
-    hoverImage: STORE_CONFIG.imageSlots.whiteHoodieUrl,
-    description: 'Heavyweight oversized hoodie in clean white with an oversized drop-shoulder fit and signature SHADDA detailing.'
-  },
-  {
-    id: 'burgundy-hoodie',
-    name: 'SHADDA Oversized Hoodie',
-    color: 'Burgundy',
-    section: 'hoodies-drop',
-    price: 650,
-    fit: 'Oversized Fit',
-    badge: 'NEW DROP',
-    primaryImage: STORE_CONFIG.imageSlots.burgundyHoodieUrl,
-    hoverImage: STORE_CONFIG.imageSlots.burgundyHoodieUrl,
-    description: 'Heavyweight oversized hoodie in rich burgundy with an oversized drop-shoulder silhouette and signature SHADDA detailing.'
-  }
-
+      }
+    ];
 
     function hydrateStaticImages() {
       const bindings = [
-        { elId: 'hero-img-charcoal', src: PRODUCTS[0].hoverImage},
-        { elId: 'hero-img-black', src: PRODUCTS[1].hoverImage},
-        { elId: 'lookbook-img-charcoal', src: PRODUCTS[0].primaryImage },
-        { elId: 'lookbook-img-black', src: PRODUCTS[1].primaryImage}
+        { elId: 'hero-img-charcoal', src: PRODUCTS[0].hoverImage, fallback: PRODUCTS[0].fallbackHover },
+        { elId: 'hero-img-black', src: PRODUCTS[1].hoverImage, fallback: PRODUCTS[1].fallbackHover },
+        { elId: 'lookbook-img-charcoal', src: PRODUCTS[0].primaryImage, fallback: PRODUCTS[0].fallbackPrimary },
+        { elId: 'lookbook-img-black', src: PRODUCTS[1].primaryImage, fallback: PRODUCTS[1].fallbackPrimary }
       ];
 
-      bindings.forEach(({ elId, src}) => {
+      bindings.forEach(({ elId, src, fallback }) => {
         const img = document.getElementById(elId);
         if (!img) return;
-      
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = fallback;
+        };
         img.src = src;
       });
     }
@@ -810,55 +775,13 @@
     let lastGeneratedWhatsAppText = '';
 
     function loadCart() {
-  try {
-    const saved = localStorage.getItem('shadda_cart_v1');
-    if (saved) cart = JSON.parse(saved);
-  } catch (e) {
-    cart = [];
-  }
-}
-
-    
-    function renderCollectionGridOnce() {
-  const grid = document.getElementById('product-grid');
-  if (!grid || !Array.isArray(PRODUCTS) || grid.dataset.rendered === 'true') return;
-
-  const currency = (typeof STORE_CONFIG !== 'undefined' && STORE_CONFIG.currency) ? STORE_CONFIG.currency : 'LE';
-  const items = PRODUCTS.filter(p => p.section === 'hoodies-drop' || !p.section);
-
-  grid.className = 'mt-10 grid grid-cols-2 md:grid-cols-3 gap-6 lg:gap-8';
-  grid.innerHTML = items.map((item) => {
-    const firstImg = item.primaryImage || item.hoverImage || '';
-    const secondImg = item.hoverImage || item.primaryImage || '';
-    const hasSecondImg = Boolean(firstImg && secondImg && firstImg !== secondImg);
-
-    return `
-      <article class="group border border-neutral-200 bg-white flex flex-col justify-between" data-product-id="${item.id}">
-        <div>
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100 cursor-pointer" data-action="toggle-second-img">
-            ${firstImg
-              ? `<img src="${firstImg}" data-first-src="${firstImg}" data-second-src="${secondImg}" alt="${item.name} - ${item.color}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" />`
-              : `<div class="w-full h-full flex items-center justify-center text-xs uppercase tracking-widest text-neutral-400 px-3 text-center">${item.color || item.name}</div>`
-            }
-            ${item.badge ? `<span class="absolute top-3 left-3 bg-black text-white text-[10px] font-semibold uppercase tracking-[0.15em] px-2.5 py-1">${item.badge}</span>` : ''}
-          </div>
-          <div class="p-4">
-            <p class="text-[11px] uppercase tracking-[0.15em] text-neutral-400">${item.color || ''}</p>
-            <h3 class="font-display text-sm sm:text-base font-bold uppercase text-black mt-1">${item.name}</h3>
-            <p class="text-xs sm:text-sm font-semibold text-black mt-2">${item.price} ${currency}</p>
-          </div>
-        </div>
-        <div class="px-4 pb-4 flex items-center gap-2">
-          ${hasSecondImg ? `<button type="button" data-action="toggle-second-img" class="flex-1 border border-black py-2 text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-black hover:text-white transition">Second View</button>` : ''}
-          ${typeof openProductModal === 'function' ? `<button type="button" onclick="openProductModal('${item.id}')" class="flex-1 bg-black text-white py-2 text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-neutral-800 transition">Select Size</button>` : ''}
-        </div>
-      </article>
-    `;
-  }).join('');
-
-  grid.dataset.rendered = 'true';
-}
-
+      try {
+        const saved = localStorage.getItem('shadda_cart_v1');
+        if (saved) cart = JSON.parse(saved);
+      } catch (e) {
+        cart = [];
+      }
+    }
 
     function saveCart() {
       try {
@@ -871,7 +794,8 @@
     }
 
     function renderProducts() {
-     return;
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
 
       grid.innerHTML = PRODUCTS.map(product => `
         <article class="product-card group flex flex-col">
@@ -1116,20 +1040,7 @@
         `- ${item.name} (${item.color}) | Size: ${item.size} | Qty: ${item.qty} | LE ${item.price * item.qty}`
       ).join('\n');
 
-      const subtotalAmount = getCartSubtotal();
-
-let shippingFee = 120;
-const govNormalized = String(governorate || '').trim().toLowerCase();
-
-if (govNormalized === 'البحيرة' || govNormalized === 'beheira' || govNormalized === 'el beheira') {
-  shippingFee = 50;
-} else if (govNormalized === 'القاهرة' || govNormalized === 'cairo') {
-  shippingFee = 100;
-} else if (govNormalized === 'الإسكندرية' || govNormalized === 'الاسكندرية' || govNormalized === 'alexandria') {
-  shippingFee = 80;
-}
-
-const totalAmount = subtotalAmount + shippingFee;
+      const totalAmount = getCartSubtotal();
 
       const cleanMessage = [
         'New Order - SHADDA',
@@ -1143,11 +1054,7 @@ const totalAmount = subtotalAmount + shippingFee;
         'Order Summary:',
         itemLines,
         '',
-            `Subtotal: LE ${subtotalAmount}`,
-    `Shipping (${governorate}): LE ${shippingFee}`,
-       `Total Amount: LE ${totalAmount} (Subtotal + Shipping: LE ${subtotalAmount} + LE ${shippingFee})`
-
-
+        `Total Amount: LE ${totalAmount}`
       ].join('\n');
 
       lastGeneratedWhatsAppText = cleanMessage;
@@ -1311,27 +1218,9 @@ const totalAmount = subtotalAmount + shippingFee;
     window.addEventListener('DOMContentLoaded', () => {
       hydrateStaticImages();
       loadCart();
-      renderCollectionGridOnce();
+      renderProducts();
       updateCartUI();
     });
-    document.addEventListener('click', function (e) {
-  const trigger = e.target.closest('[data-action="toggle-second-img"]');
-  if (!trigger) return;
-
-  const card = trigger.closest('[data-product-id]');
-  if (!card) return;
-
-  const img = card.querySelector('img[data-first-src]');
-  if (!img) return;
-
-  const firstSrc = img.dataset.firstSrc || '';
-  const secondSrc = img.dataset.secondSrc || '';
-  if (!firstSrc || !secondSrc || firstSrc === secondSrc) return;
-
-  const currentSrc = img.getAttribute('src');
-  img.setAttribute('src', currentSrc === secondSrc ? firstSrc : secondSrc);
-});
-
   </script>
 </body>
 </html>
