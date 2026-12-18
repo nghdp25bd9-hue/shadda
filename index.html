@@ -809,9 +809,12 @@
         price: 600,
         fit: 'Oversized Fit',
         badge: "WINTER '26",
-        primaryImage: STORE_CONFIG.imageSlots.charcoalFlatlayUrl,
-        hoverImage: STORE_CONFIG.imageSlots.charcoalModelUrl,
-        gallery: [STORE_CONFIG.imageSlots.charcoalFlatlayUrl, STORE_CONFIG.imageSlots.charcoalModelUrl],
+        primaryImage: STORE_CONFIG.imageSlots.charcoalFlatlayUrl || ARTWORK_FALLBACKS.charcoalFront,
+hoverImage: STORE_CONFIG.imageSlots.charcoalModelUrl || ARTWORK_FALLBACKS.charcoalBack,
+gallery: [
+  STORE_CONFIG.imageSlots.charcoalFlatlayUrl || ARTWORK_FALLBACKS.charcoalFront,
+  STORE_CONFIG.imageSlots.charcoalModelUrl || ARTWORK_FALLBACKS.charcoalBack
+],
         fallbackPrimary: ARTWORK_FALLBACKS.charcoalFront,
         fallbackHover: ARTWORK_FALLBACKS.charcoalBack,
         description: 'Heavyweight brushed cotton fleece crewneck in washed charcoal gray. Cut with a relaxed oversized drop-shoulder silhouette and signature SHADDA ّ branding.'
@@ -823,9 +826,12 @@
         price: 600,
         fit: 'Oversized Fit',
         badge: 'BEST SELLER',
-        primaryImage: STORE_CONFIG.imageSlots.noirFlatlayUrl,
-        hoverImage: STORE_CONFIG.imageSlots.noirModelUrl,
-        gallery: [STORE_CONFIG.imageSlots.noirFlatlayUrl, STORE_CONFIG.imageSlots.noirModelUrl],
+       primaryImage: STORE_CONFIG.imageSlots.noirFlatlayUrl || ARTWORK_FALLBACKS.noirFront,
+hoverImage: STORE_CONFIG.imageSlots.noirModelUrl || ARTWORK_FALLBACKS.noirBack,
+gallery: [
+  STORE_CONFIG.imageSlots.noirFlatlayUrl || ARTWORK_FALLBACKS.noirFront,
+  STORE_CONFIG.imageSlots.noirModelUrl || ARTWORK_FALLBACKS.noirBack
+],
         fallbackPrimary: ARTWORK_FALLBACKS.noirFront,
         fallbackHover: ARTWORK_FALLBACKS.noirBack,
         description: 'Deep jet black heavyweight cotton fleece crewneck engineered for everyday structure and warmth. Tailored in a clean oversized fit with contrast SHADDA ّ detailing.'
@@ -837,9 +843,12 @@
         price: 650,
         fit: 'Oversized Fit',
         badge: 'NEW',
-        primaryImage: STORE_CONFIG.imageSlots.burgundyFrontUrl,
-        hoverImage: STORE_CONFIG.imageSlots.burgundyBackUrl,
-        gallery: [STORE_CONFIG.imageSlots.burgundyFrontUrl, STORE_CONFIG.imageSlots.burgundyBackUrl],
+      primaryImage: STORE_CONFIG.imageSlots.burgundyFrontUrl || ARTWORK_FALLBACKS.burgundyFront,
+hoverImage: STORE_CONFIG.imageSlots.burgundyBackUrl || ARTWORK_FALLBACKS.burgundyBack,
+gallery: [
+  STORE_CONFIG.imageSlots.burgundyFrontUrl || ARTWORK_FALLBACKS.burgundyFront,
+  STORE_CONFIG.imageSlots.burgundyBackUrl || ARTWORK_FALLBACKS.burgundyBack
+],
         fallbackPrimary: ARTWORK_FALLBACKS.burgundyFront,
         fallbackHover: ARTWORK_FALLBACKS.burgundyBack,
         description: 'Heavyweight brushed cotton fleece hoodie in rich burgundy with front SHADDA ّ chest mark and large back Shadda print.'
@@ -851,9 +860,12 @@
         price: 650,
         fit: 'Oversized Fit',
         badge: "WINTER '26",
-        primaryImage: STORE_CONFIG.imageSlots.obsidianFrontUrl,
-        hoverImage: STORE_CONFIG.imageSlots.obsidianBackUrl,
-        gallery: [STORE_CONFIG.imageSlots.obsidianFrontUrl, STORE_CONFIG.imageSlots.obsidianBackUrl],
+      primaryImage: STORE_CONFIG.imageSlots.obsidianFrontUrl || ARTWORK_FALLBACKS.obsidianFront,
+hoverImage: STORE_CONFIG.imageSlots.obsidianBackUrl || ARTWORK_FALLBACKS.obsidianBack,
+gallery: [
+  STORE_CONFIG.imageSlots.obsidianFrontUrl || ARTWORK_FALLBACKS.obsidianFront,
+  STORE_CONFIG.imageSlots.obsidianBackUrl || ARTWORK_FALLBACKS.obsidianBack
+],
         fallbackPrimary: ARTWORK_FALLBACKS.obsidianFront,
         fallbackHover: ARTWORK_FALLBACKS.obsidianBack,
         description: 'Heavyweight brushed cotton fleece hoodie in deep obsidian black with front SHADDA ّ chest mark and bold back Shadda print.'
@@ -865,9 +877,12 @@
         price: 650,
         fit: 'Oversized Fit',
         badge: 'LIMITED',
-        primaryImage: STORE_CONFIG.imageSlots.chalkFrontUrl,
-        hoverImage: STORE_CONFIG.imageSlots.chalkBackUrl,
-        gallery: [STORE_CONFIG.imageSlots.chalkFrontUrl, STORE_CONFIG.imageSlots.chalkBackUrl],
+        primaryImage: STORE_CONFIG.imageSlots.chalkFrontUrl || ARTWORK_FALLBACKS.chalkFront,
+hoverImage: STORE_CONFIG.imageSlots.chalkBackUrl || ARTWORK_FALLBACKS.chalkBack,
+gallery: [
+  STORE_CONFIG.imageSlots.chalkFrontUrl || ARTWORK_FALLBACKS.chalkFront,
+  STORE_CONFIG.imageSlots.chalkBackUrl || ARTWORK_FALLBACKS.chalkBack
+],
         fallbackPrimary: ARTWORK_FALLBACKS.chalkFront,
         fallbackHover: ARTWORK_FALLBACKS.chalkBack,
         description: 'Heavyweight brushed cotton fleece hoodie in clean chalk off-white with front SHADDA ّ chest mark and back Shadda print.'
